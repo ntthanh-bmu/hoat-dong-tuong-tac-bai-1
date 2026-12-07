@@ -90,6 +90,12 @@
       .act-head .no { font-family: "IBM Plex Mono", monospace; font-weight: 600; color: var(--amber); font-size: .95rem; }
       .act-head h2 { font-size: clamp(1.35rem, 3vw, 1.7rem); margin: 0; font-weight: 800; letter-spacing: -.01em; }
 
+      /* task prompt (đề bài) */
+      .task { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1.1rem; margin: 0 0 1rem; font-size: .95rem; }
+      .task .task-label { display: inline-block; font-weight: 800; color: var(--teal-deep); margin-right: .35rem; }
+      .task p { margin: 0 0 .45rem; }
+      .task p:last-child { margin-bottom: 0; }
+
       .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.2rem; }
       @media (max-width: 560px) { .panel { padding: .9rem; } }
 
@@ -239,6 +245,11 @@
           <h2>Phân loại chất độc và mức độ độc tính</h2>
         </div>
 
+        <div class="task" role="note" aria-label="Đề bài hoạt động 1">
+          <p><span class="task-label">Đề bài:</span>Hoạt động này gồm 3 vòng. Ở mỗi vòng, hãy xếp tất cả các thẻ vào đúng ngăn phân loại: kéo – thả thẻ vào ngăn, hoặc chạm để chọn thẻ rồi bấm vào ngăn cần đặt. Xếp xong, bấm “Kiểm tra vòng này” để xem kết quả; thẻ xếp sai sẽ có gợi ý để bạn xếp lại.</p>
+          <p><b>Vòng A</b> — phân loại theo nguồn gốc. <b>Vòng B</b> — phân loại theo tác dụng đặc biệt. <b>Vòng C</b> — tra Bảng 1.1 ở cuối hoạt động để xếp nhóm độc tính theo LD<sub>50</sub> (chú ý đơn vị mg/kg và g/kg).</p>
+        </div>
+
         <div class="panel">
           <div class="tabs" role="tablist" aria-label="Ba vòng của hoạt động 1" id="hd1Tabs"></div>
           <p class="pool-label" id="hd1PoolLabel">Các thẻ cần xếp:</p>
@@ -278,6 +289,11 @@
           <h2>Độc động học: Hấp thu – Phân bố – Chuyển hóa – Thải trừ</h2>
         </div>
 
+        <div class="task" role="note" aria-label="Đề bài hoạt động 2">
+          <p><span class="task-label">Đề bài:</span>Dưới đây là 8 thẻ mô tả hành trình của một chất độc trong cơ thể, đang bị xáo trộn thứ tự. Hãy sắp xếp lại cho đúng trình tự, từ lúc chất độc xâm nhập vào cơ thể đến khi bị thải trừ: kéo – thả thẻ, hoặc dùng nút ↑ ↓ ở bên phải mỗi thẻ để đổi vị trí.</p>
+          <p>Sắp xếp xong, bấm “Kiểm tra thứ tự”. Khi đúng cả 8 vị trí, sơ đồ hoàn chỉnh sẽ hiện ra để bạn tải về ôn tập.</p>
+        </div>
+
         <div class="panel">
           <ol class="order-list" id="hd2List"></ol>
           <div class="actions">
@@ -302,6 +318,11 @@
         <div class="act-head">
           <span class="no">HĐ3</span>
           <h2>Điều trị ngộ độc: Xử trí ban đầu và phòng ngừa</h2>
+        </div>
+
+        <div class="task" role="note" aria-label="Đề bài hoạt động 3">
+          <p><span class="task-label">Đề bài:</span>Đọc tình huống ca trực đêm dưới đây, rồi ra lần lượt 3 quyết định xử trí. Quyết định 1 và Quyết định 2: chọn một phương án đúng nhất. Quyết định 3: chọn tất cả các lời dặn đúng.</p>
+          <p>Chọn xong, bấm “Chốt quyết định” để xem căn cứ của từng phương án; quyết định chỉ được tính hoàn thành khi chọn đúng hoàn toàn.</p>
         </div>
 
         <div class="night">
