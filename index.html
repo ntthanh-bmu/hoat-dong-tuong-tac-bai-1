@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Hoạt động tương tác Bài 1 — Đại cương về độc chất</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f4f6f2;
+        --surface: #ffffff;
+        --surface-2: #eef3ec;
+        --ink: #16211c;
+        --muted: #54645a;
+        --faint: #84958a;
+        --teal: #0d5c4d;
+        --teal-deep: #083f35;
+        --teal-soft: #dcebe2;
+        --teal-wash: #eef5f0;
+        --amber: #b96a00;
+        --amber-soft: #fbeed3;
+        --amber-ink: #7c4a02;
+        --danger: #b3372a;
+        --danger-soft: #fbe7e2;
+        --ok: #1e7d46;
+        --ok-soft: #e0f2e4;
+        --line: #d7e0d6;
+        --line-strong: #b9c8ba;
+        --night: #0c3038;
+        --night-2: #103f49;
+        --shadow: 0 1px 2px rgba(16, 42, 33, .06), 0 8px 24px -12px rgba(16, 42, 33, .18);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e1411;
+          --surface: #17211b;
+          --surface-2: #1d2a21;
+          --ink: #e7ede8;
+          --muted: #a3b5a8;
+          --faint: #7e9184;
+          --teal: #4dbfa3;
+          --teal-deep: #8fd8c3;
+          --teal-soft: #1e332a;
+          --teal-wash: #16241d;
+          --amber: #eda83c;
+          --amber-soft: #3a2c10;
+          --amber-ink: #f3c877;
+          --danger: #ef8a7c;
+          --danger-soft: #3c211c;
+          --ok: #6fce93;
+          --ok-soft: #1c3224;
+          --line: #2b3a30;
+          --line-strong: #41544a;
+          --night: #0a2e36;
+          --night-2: #0f3d47;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -12px rgba(0,0,0,.6);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, [role="button"], select, summary { min-height: 2.25rem; }
+      button { font: inherit; cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; border-radius: 6px; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 1rem 4rem; }
+
+      /* simple header */
+      h1 { line-height: 1.15; font-weight: 800; letter-spacing: -.01em; }
+      .hero-simple { padding: 1.6rem 0 1.2rem; }
+      .hero-simple h1 { font-size: clamp(1.5rem, 3.6vw, 2.1rem); margin: 0; }
+
+      /* ---------- sections ---------- */
+      section.act { margin: 0 0 3rem; scroll-margin-top: 1rem; }
+      .act-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem 1rem; margin-bottom: 1rem; }
+      .act-head .no { font-family: "IBM Plex Mono", monospace; font-weight: 600; color: var(--amber); font-size: .95rem; }
+      .act-head h2 { font-size: clamp(1.35rem, 3vw, 1.7rem); margin: 0; font-weight: 800; letter-spacing: -.01em; }
+
+      .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.2rem; }
+      @media (max-width: 560px) { .panel { padding: .9rem; } }
+
+      /* round tabs */
+      .tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.1rem; }
+      .tab { border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 99px; padding: .5rem 1rem; font-weight: 700; font-size: .88rem; display: inline-flex; align-items: center; gap: .45rem; }
+      .tab[aria-selected="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+      @media (prefers-color-scheme: dark) { .tab[aria-selected="true"] { color: #0b1512; } }
+      .tab .tick { display: none; font-weight: 800; }
+      .tab.done .tick { display: inline; }
+
+      /* drag & drop */
+      .pool-label, .bin-label { font-size: .8rem; font-weight: 700; color: var(--muted); margin: 0 0 .5rem; }
+      .pool { display: flex; flex-wrap: wrap; gap: .55rem; min-height: 3.2rem; padding: .7rem; border: 1.5px dashed var(--line-strong); border-radius: 12px; background: var(--surface-2); margin-bottom: 1.1rem; }
+      .pool:empty::after { content: "Đã xếp hết thẻ — kiểm tra kết quả bên dưới."; color: var(--faint); font-size: .85rem; align-self: center; }
+      .chip {
+        display: inline-flex; align-items: center; gap: .5rem;
+        background: var(--surface); border: 1.5px solid var(--line-strong); color: var(--ink);
+        border-radius: 10px; padding: .55rem .8rem; font-size: .9rem; font-weight: 600;
+        text-align: left; max-width: 100%;
+      }
+      .chip:hover { border-color: var(--teal); }
+      .chip.selected { border-color: var(--amber); background: var(--amber-soft); color: var(--amber-ink); box-shadow: 0 0 0 2px var(--amber-soft); }
+      .chip.correct { border-color: var(--ok); background: var(--ok-soft); }
+      .chip.wrong { border-color: var(--danger); background: var(--danger-soft); }
+      .chip .x { font-weight: 800; color: var(--faint); border: none; background: none; padding: 0 .1rem; min-height: 1.6rem; min-width: 1.6rem; font-size: 1rem; line-height: 1; }
+      .chip .mark { font-weight: 800; }
+      .chip.correct .mark { color: var(--ok); }
+      .chip.wrong .mark { color: var(--danger); }
+      .bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: .8rem; }
+      .bin { border: 1.5px solid var(--line); border-radius: 12px; background: var(--teal-wash); padding: .8rem; min-height: 7.5rem; transition: border-color .15s, background .15s; }
+      .bin.over { border-color: var(--amber); background: var(--amber-soft); }
+      .bin h4 { margin: 0 0 .2rem; font-size: .95rem; color: var(--teal-deep); }
+      .bin .bin-sub { font-size: .78rem; color: var(--muted); margin: 0 0 .6rem; }
+      .bin .slots { display: flex; flex-direction: column; gap: .45rem; }
+      .bin .empty-note { font-size: .8rem; color: var(--faint); border: 1px dashed var(--line-strong); border-radius: 8px; padding: .45rem .6rem; }
+      .bin .drop-btn { margin-top: .6rem; width: 100%; border: 1.5px dashed var(--line-strong); background: transparent; color: var(--teal); border-radius: 8px; padding: .45rem .6rem; font-size: .82rem; font-weight: 700; }
+      .bin .drop-btn:hover { border-color: var(--amber); color: var(--amber); }
+
+      .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; align-items: center; }
+      .btn { border-radius: 10px; padding: .6rem 1.15rem; font-weight: 700; font-size: .92rem; border: 1.5px solid transparent; }
+      .btn-primary { background: var(--teal); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-primary { color: #0b1512; } }
+      .btn-primary:hover { background: var(--teal-deep); color: #fff; }
+      .btn-ghost { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+      .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+      .btn[disabled] { opacity: .45; cursor: not-allowed; }
+      .feedback { margin-top: 1rem; border-radius: 10px; padding: .85rem 1rem; font-size: .93rem; display: none; }
+      .feedback.show { display: block; }
+      .feedback.good { background: var(--ok-soft); border: 1px solid var(--ok); }
+      .feedback.bad { background: var(--danger-soft); border: 1px solid var(--danger); }
+      .feedback.info { background: var(--amber-soft); border: 1px solid var(--amber); color: var(--ink); }
+      .feedback p { margin: 0 0 .4rem; }
+      .feedback p:last-child { margin-bottom: 0; }
+      .feedback ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+      .score-line { font-size: .88rem; font-weight: 700; color: var(--muted); }
+
+      /* Bang 1.1 table */
+      .table-scroll { overflow-x: auto; margin-top: 1.2rem; border: 1px solid var(--line); border-radius: 12px; }
+      table.ld { border-collapse: collapse; width: 100%; min-width: 30rem; background: var(--surface); font-size: .92rem; }
+      table.ld caption { text-align: left; font-weight: 700; padding: .8rem 1rem .2rem; color: var(--teal-deep); }
+      table.ld th, table.ld td { padding: .55rem 1rem; text-align: left; border-top: 1px solid var(--line); }
+      table.ld thead th { border-top: none; background: var(--teal-wash); color: var(--teal-deep); font-size: .82rem; }
+      table.ld td.num, table.ld th.num { text-align: right; font-family: "IBM Plex Mono", monospace; font-size: .88rem; }
+      @media (max-width: 560px) {
+        table.ld { min-width: 0; font-size: .84rem; }
+        table.ld th, table.ld td { padding: .5rem .55rem; }
+        table.ld td.num, table.ld th.num { font-size: .8rem; white-space: nowrap; }
+        table.ld caption { padding: .7rem .55rem .2rem; }
+      }
+      table.ld tr.hl td { background: var(--amber-soft); font-weight: 600; }
+      .table-note { font-size: .85rem; color: var(--muted); margin: .6rem 0 0; }
+      .table-note b { color: var(--danger); }
+
+      /* ---------- HD2 ordering ---------- */
+      .order-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .55rem; }
+      .orow { display: flex; align-items: stretch; gap: .7rem; background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 12px; padding: .65rem .8rem; }
+      .orow.dragging { opacity: .45; }
+      .orow.rightpos { border-color: var(--ok); background: var(--ok-soft); }
+      .orow.wrongpos { border-color: var(--danger); background: var(--danger-soft); }
+      .opos { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: .85rem; color: var(--bg); background: var(--teal); border-radius: 8px; min-width: 2rem; display: flex; align-items: center; justify-content: center; padding: .2rem; }
+      @media (prefers-color-scheme: dark) { .opos { color: #0b1512; } }
+      .obody { flex: 1; min-width: 0; }
+      .obody b { display: block; font-size: .95rem; }
+      .obody span { font-size: .83rem; color: var(--muted); display: block; line-height: 1.45; }
+      .omoves { display: flex; flex-direction: column; gap: .3rem; justify-content: center; }
+      .omoves button { min-height: 2.25rem; min-width: 2.5rem; border: 1px solid var(--line-strong); background: var(--surface); border-radius: 8px; font-size: .95rem; font-weight: 800; color: var(--teal); padding: 0; }
+      .omoves button:hover { border-color: var(--teal); }
+      .grip { align-self: center; color: var(--faint); font-size: 1.05rem; cursor: grab; padding: .4rem .1rem; user-select: none; }
+      .diagram { margin-top: 1.2rem; display: none; }
+      .diagram.show { display: block; }
+      .dflow { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+      .dnode { background: var(--teal); color: #fff; border-radius: 10px; padding: .5rem .8rem; font-weight: 700; font-size: .85rem; }
+      @media (prefers-color-scheme: dark) { .dnode { color: #0b1512; } }
+      .dnode.loop { background: var(--amber); color: #2e1d00; }
+      .darr { color: var(--faint); font-weight: 800; }
+      .diagram p { font-size: .88rem; color: var(--muted); }
+
+      /* ---------- HD3 night case ---------- */
+      .night { background: linear-gradient(160deg, var(--night), var(--night-2)); border-radius: var(--radius); padding: 1.3rem; color: #eaf3f0; box-shadow: var(--shadow); margin-bottom: 1.2rem; }
+      .night .clock { font-family: "IBM Plex Mono", monospace; font-size: .85rem; font-weight: 600; background: rgba(255,255,255,.12); display: inline-block; padding: .3rem .7rem; border-radius: 99px; margin-bottom: .8rem; }
+      .night h3 { margin: 0 0 .5rem; font-size: 1.2rem; color: #fff; }
+      .night p { margin: 0 0 .6rem; color: #cfe0da; max-width: 44rem; }
+      .night p:last-child { margin-bottom: 0; }
+      .night .vitals { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
+      .night .vitals span { font-size: .8rem; font-weight: 600; border: 1px solid rgba(255,255,255,.35); border-radius: 99px; padding: .3rem .7rem; }
+      .night-img { border-radius: var(--radius); overflow: hidden; margin-bottom: 1.2rem; border: 1px solid var(--line); }
+      .night-img img { display: block; width: 100%; height: auto; }
+      .decision { margin-bottom: 1.1rem; }
+      .decision > h3 { font-size: 1.05rem; margin: 0 0 .3rem; }
+      .decision > h3 .dq { font-family: "IBM Plex Mono", monospace; color: var(--amber); font-size: .9rem; margin-right: .4rem; }
+      .decision .dq-q { color: var(--muted); margin: 0 0 .8rem; font-size: .94rem; }
+      .opts { display: flex; flex-direction: column; gap: .55rem; }
+      .opt { display: flex; gap: .7rem; align-items: flex-start; text-align: left; width: 100%; background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 12px; padding: .75rem .9rem; font-size: .94rem; color: var(--ink); }
+      .opt:hover { border-color: var(--teal); }
+      .opt .box { flex: none; width: 1.35rem; height: 1.35rem; margin-top: .15rem; border: 2px solid var(--line-strong); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 800; color: transparent; }
+      .opt.multi .box { border-radius: 5px; }
+      .opt.picked { border-color: var(--amber); background: var(--amber-soft); }
+      .opt.picked .box { background: var(--amber); border-color: var(--amber); color: #fff; }
+      .opt.reveal-correct { border-color: var(--ok); background: var(--ok-soft); }
+      .opt.reveal-correct .box { background: var(--ok); border-color: var(--ok); color: #fff; }
+      .opt.reveal-wrong { border-color: var(--danger); background: var(--danger-soft); }
+      .opt.reveal-wrong .box { background: var(--danger); border-color: var(--danger); color: #fff; }
+      .opt[disabled] { cursor: default; opacity: 1; }
+      .d-actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .8rem; align-items: center; }
+      .rubric-note { font-size: .82rem; color: var(--faint); }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      @media print {
+        .actions, .d-actions, .tabs { display: none !important; }
+        body { background: #fff; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero-simple">
+        <h1>Hoạt động tương tác — Bài 1: Đại cương về độc chất</h1>
+      </header>
+
+      <!-- ============ HOẠT ĐỘNG 1 ============ -->
+      <section class="act" id="hd1">
+        <div class="act-head">
+          <span class="no">HĐ1</span>
+          <h2>Phân loại chất độc và mức độ độc tính</h2>
+        </div>
+
+        <div class="panel">
+          <div class="tabs" role="tablist" aria-label="Ba vòng của hoạt động 1" id="hd1Tabs"></div>
+          <p class="pool-label" id="hd1PoolLabel">Các thẻ cần xếp:</p>
+          <div class="pool" id="hd1Pool" aria-label="Ngăn chứa các thẻ chưa xếp"></div>
+          <div class="bins" id="hd1Bins"></div>
+          <div class="actions">
+            <button class="btn btn-primary" id="hd1Check" type="button">Kiểm tra vòng này</button>
+            <button class="btn btn-ghost" id="hd1Reset" type="button">Xếp lại vòng này</button>
+            <span class="score-line" id="hd1Score"></span>
+          </div>
+          <div class="feedback" id="hd1Feedback" role="status" aria-live="polite"></div>
+
+          <div class="table-scroll">
+            <table class="ld">
+              <caption>Bảng 1.1 — Phân loại độc tính theo LD<sub>50</sub> (liều đơn, đường uống, ở chuột)</caption>
+              <thead>
+                <tr><th>Nhóm</th><th>Mức độc tính</th><th class="num">LD<sub>50</sub></th></tr>
+              </thead>
+              <tbody>
+                <tr><td>I</td><td>Cực độc</td><td class="num">&lt; 1 mg/kg</td></tr>
+                <tr><td>II</td><td>Độc tính cao</td><td class="num">1 – 50 mg/kg</td></tr>
+                <tr><td>III</td><td>Độc tính trung bình</td><td class="num">50 – 500 mg/kg</td></tr>
+                <tr><td>IV</td><td>Độc tính thấp</td><td class="num">0,5 – 5 g/kg</td></tr>
+                <tr class="hl"><td>V</td><td>Không gây độc</td><td class="num">5 – 15 g/kg</td></tr>
+                <tr><td>VI</td><td>Không có hại</td><td class="num">&gt; 15 g/kg</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note"><b>Lưu ý đơn vị:</b> từ nhóm IV, LD<sub>50</sub> tính bằng <b>g/kg</b>. Ví dụ: LD<sub>50</sub> 8 g/kg thuộc nhóm V (5 – 15 g/kg).</p>
+        </div>
+      </section>
+
+      <!-- ============ HOẠT ĐỘNG 2 ============ -->
+      <section class="act" id="hd2">
+        <div class="act-head">
+          <span class="no">HĐ2</span>
+          <h2>Độc động học: Hấp thu – Phân bố – Chuyển hóa – Thải trừ</h2>
+        </div>
+
+        <div class="panel">
+          <ol class="order-list" id="hd2List"></ol>
+          <div class="actions">
+            <button class="btn btn-primary" id="hd2Check" type="button">Kiểm tra thứ tự</button>
+            <button class="btn btn-ghost" id="hd2Shuffle" type="button">Xáo trộn lại</button>
+            <span class="score-line" id="hd2Score"></span>
+          </div>
+          <div class="feedback" id="hd2Feedback" role="status" aria-live="polite"></div>
+          <div class="diagram" id="hd2Diagram">
+            <h3 style="margin:.4rem 0 .7rem;font-size:1.02rem">Sơ đồ hoàn chỉnh — Hành trình của một chất độc</h3>
+            <div class="dflow" id="hd2Flow"></div>
+            <p>Nhánh rẽ <b>chu kỳ ruột – gan</b>: sản phẩm liên hợp theo mật xuống ruột, bị thủy phân trở lại dạng ít phân cực, được tái hấp thu qua tĩnh mạch cửa về gan — vòng lặp này làm chất độc tích lũy, kéo dài tác dụng và tăng thời gian bán thải (ví dụ: morphin, tetracyclin, digitalis).</p>
+            <div class="actions" style="margin-top:.6rem">
+              <button class="btn btn-primary" id="hd2Download" type="button">Tải sơ đồ (SVG) về ôn tập</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HOẠT ĐỘNG 3 ============ -->
+      <section class="act" id="hd3">
+        <div class="act-head">
+          <span class="no">HĐ3</span>
+          <h2>Điều trị ngộ độc: Xử trí ban đầu và phòng ngừa</h2>
+        </div>
+
+        <div class="night">
+          <span class="clock">22 GIỜ 40 PHÚT</span>
+          <h3>Tình huống giả định — không phải ca bệnh thật</h3>
+          <p>Bạn là dược sĩ trực. Người nhà đưa một người bệnh đến sau khi người bệnh <b>uống nhầm hóa chất tẩy rửa trong nhà</b>. Người bệnh còn tỉnh táo, không co giật, không hôn mê. Hãy ra <b>3 quyết định</b> xử trí dưới đây.</p>
+          <div class="vitals">
+            <span>Tỉnh táo, tiếp xúc tốt</span>
+            <span>Không co giật</span>
+            <span>Không hôn mê</span>
+            <span>Chất gây ngộ độc: hóa chất tẩy rửa (ăn mòn)</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div id="hd3Body"></div>
+          <div class="feedback" id="hd3Feedback" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+    </div>
+
+    <script>
+      "use strict";
+      var $ = function (s, r) { return (r || document).querySelector(s); };
+      var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+        return a;
+      }
+      function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+      /* ---------- completion state per part (HD1 x3 rounds, HD2 x1, HD3 x3) ---------- */
+      var progress = { hd1a: false, hd1b: false, hd1c: false, hd2: false, hd3q1: false, hd3q2: false, hd3q3: false };
+
+      /* ================= HĐ1 — drag & drop classification ================= */
+      var HD1_ROUNDS = [
+        {
+          id: "hd1a", tab: "Vòng A · Nguồn gốc",
+          bins: [
+            { id: "tn", label: "Thiên nhiên", sub: "Có sẵn trong tự nhiên: động vật, thực vật, nấm, khoáng" },
+            { id: "th", label: "Tổng hợp", sub: "Do con người tạo ra: thuốc, hóa chất công nghiệp, thuốc BVTV" }
+          ],
+          items: [
+            { t: "Aflatoxin trong ngô, lạc bị mốc", b: "tn", hint: "Aflatoxin là độc tố do nấm mốc sinh ra — nguồn gốc thiên nhiên." },
+            { t: "Nọc rắn hổ mang", b: "tn", hint: "Nọc rắn là sản phẩm của động vật — nguồn gốc thiên nhiên." },
+            { t: "Strychnin trong hạt mã tiền", b: "tn", hint: "Strychnin là alkaloid có trong hạt cây mã tiền — nguồn gốc thiên nhiên." },
+            { t: "Thuốc bảo vệ thực vật phospho hữu cơ", b: "th", hint: "Thuốc BVTV là hóa chất do con người tổng hợp để bảo vệ cây trồng." },
+            { t: "Benzen dùng làm dung môi công nghiệp", b: "th", hint: "Benzen ở đây là hóa chất công nghiệp do con người sản xuất — nguồn gốc tổng hợp." },
+            { t: "Paracetamol (thuốc hạ sốt, giảm đau)", b: "th", hint: "Paracetamol là thuốc được tổng hợp trong công nghiệp dược." }
+          ]
+        },
+        {
+          id: "hd1b", tab: "Vòng B · Tác dụng đặc biệt",
+          bins: [
+            { id: "ut", label: "Gây ung thư", sub: "Làm tế bào tăng sinh không kiểm soát, hình thành khối u ác tính" },
+            { id: "db", label: "Gây đột biến gen", sub: "Làm thay đổi vật chất di truyền (DNA) của tế bào" },
+            { id: "qt", label: "Gây quái thai", sub: "Gây dị tật, bất thường hình thái trong quá trình phát triển phôi thai" }
+          ],
+          items: [
+            { t: "Tế bào tăng sinh không kiểm soát, hình thành khối u ác tính", b: "ut", hint: "Khối u ác tính là biểu hiện của tác dụng gây ung thư." },
+            { t: "Aflatoxin, nitrosamin, hydrocarbon thơm đa vòng là ví dụ điển hình", b: "ut", hint: "Bài giảng xếp aflatoxin, nitrosamin, hydrocarbon thơm đa vòng vào nhóm gây ung thư." },
+            { t: "Vật chất di truyền (DNA) của tế bào bị thay đổi", b: "db", hint: "Thay đổi DNA chính là đột biến gen." },
+            { t: "Thay đổi di truyền được truyền cho các thế hệ tế bào sau", b: "db", hint: "Đột biến gen mang tính di truyền ở cấp tế bào — khác với quái thai (tác động lên phôi đang phát triển)." },
+            { t: "Trẻ sinh ra mang dị tật bẩm sinh sau khi mẹ phơi nhiễm trong thai kỳ", b: "qt", hint: "Dị tật bẩm sinh do phơi nhiễm trong thai kỳ là tác dụng gây quái thai." },
+            { t: "Phôi thai phát triển bất thường về hình thái cơ quan", b: "qt", hint: "Bất thường hình thái trong giai đoạn phát triển phôi là biểu hiện của quái thai." }
+          ]
+        },
+        {
+          id: "hd1c", tab: "Vòng C · Tra Bảng 1.1",
+          bins: [
+            { id: "g1", label: "Nhóm I — Cực độc", sub: "LD50 < 1 mg/kg" },
+            { id: "g2", label: "Nhóm II — Độc tính cao", sub: "LD50 1 – 50 mg/kg" },
+            { id: "g3", label: "Nhóm III — Độc tính trung bình", sub: "LD50 50 – 500 mg/kg" },
+            { id: "g5", label: "Nhóm V — Không gây độc", sub: "LD50 5 – 15 g/kg" }
+          ],
+          items: [
+            { t: "Chất X — LD50 0,5 mg/kg", b: "g1", hint: "0,5 mg/kg nhỏ hơn 1 mg/kg → nhóm I (cực độc)." },
+            { t: "Chất Y — LD50 30 mg/kg", b: "g2", hint: "30 mg/kg nằm trong khoảng 1 – 50 mg/kg → nhóm II." },
+            { t: "Chất Z — LD50 400 mg/kg", b: "g3", hint: "400 mg/kg nằm trong khoảng 50 – 500 mg/kg → nhóm III." },
+            { t: "Chất T — LD50 8 g/kg", b: "g5", hint: "Chú ý đơn vị: 8 g/kg thuộc khoảng 5 – 15 g/kg → nhóm V, không phải nhóm IV (0,5 – 5 g/kg)." }
+          ]
+        }
+      ];
+      var hd1 = { round: 0, place: {}, selected: null, checked: false, doneRounds: {} };
+
+      function hd1RenderTabs() {
+        var tabs = $("#hd1Tabs"); tabs.innerHTML = "";
+        HD1_ROUNDS.forEach(function (r, i) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "tab" + (hd1.doneRounds[r.id] ? " done" : "");
+          b.setAttribute("role", "tab");
+          b.setAttribute("aria-selected", i === hd1.round ? "true" : "false");
+          b.innerHTML = esc(r.tab) + ' <span class="tick" aria-hidden="true">✓</span>';
+          b.addEventListener("click", function () { hd1.round = i; hd1LoadRound(); });
+          tabs.appendChild(b);
+        });
+      }
+      function hd1LoadRound() {
+        var r = HD1_ROUNDS[hd1.round];
+        hd1.place = {}; hd1.selected = null; hd1.checked = false;
+        hd1RenderTabs();
+        var pool = $("#hd1Pool"); pool.innerHTML = "";
+        shuffle(r.items.map(function (_, i) { return i; })).forEach(function (idx) { pool.appendChild(hd1Chip(idx)); });
+        var bins = $("#hd1Bins"); bins.innerHTML = "";
+        r.bins.forEach(function (bin) {
+          var d = document.createElement("div");
+          d.className = "bin"; d.dataset.bin = bin.id;
+          d.innerHTML = "<h4>" + esc(bin.label) + "</h4><p class='bin-sub'>" + esc(bin.sub) + "</p><div class='slots'><div class='empty-note'>Thả thẻ vào đây</div></div>" +
+            '<button type="button" class="drop-btn" aria-label="Đặt thẻ đã chọn vào ngăn ' + esc(bin.label) + '">↓ Đặt thẻ đã chọn vào ngăn này</button>';
+          $(".drop-btn", d).addEventListener("click", function (e) { e.stopPropagation(); if (hd1.selected !== null) hd1Place(hd1.selected, bin.id); });
+          d.addEventListener("click", function () { if (hd1.selected !== null) hd1Place(hd1.selected, bin.id); });
+          d.addEventListener("dragover", function (e) { e.preventDefault(); d.classList.add("over"); });
+          d.addEventListener("dragleave", function () { d.classList.remove("over"); });
+          d.addEventListener("drop", function (e) {
+            e.preventDefault(); d.classList.remove("over");
+            var idx = e.dataTransfer.getData("text/plain");
+            if (idx !== "") hd1Place(parseInt(idx, 10), bin.id);
+          });
+          bins.appendChild(d);
+        });
+        $("#hd1Feedback").className = "feedback"; $("#hd1Feedback").innerHTML = "";
+        $("#hd1Score").textContent = "";
+        $("#hd1Check").disabled = false;
+      }
+      function hd1Chip(idx) {
+        var r = HD1_ROUNDS[hd1.round];
+        var c = document.createElement("button");
+        c.type = "button"; c.className = "chip"; c.draggable = true; c.dataset.idx = idx;
+        c.innerHTML = "<span>" + esc(r.items[idx].t) + "</span>";
+        c.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (hd1.checked) return;
+          hd1.selected = (hd1.selected === idx) ? null : idx;
+          $$("#hd1 .chip").forEach(function (el) { el.classList.toggle("selected", parseInt(el.dataset.idx, 10) === hd1.selected); });
+        });
+        c.addEventListener("dragstart", function (e) { e.dataTransfer.setData("text/plain", String(idx)); });
+        return c;
+      }
+      function hd1Place(idx, binId) {
+        if (hd1.checked) return;
+        hd1.place[idx] = binId; hd1.selected = null;
+        hd1RenderPlacements();
+      }
+      function hd1RenderPlacements() {
+        var r = HD1_ROUNDS[hd1.round];
+        var pool = $("#hd1Pool"); pool.innerHTML = "";
+        r.items.forEach(function (_, idx) { if (!(idx in hd1.place)) pool.appendChild(hd1Chip(idx)); });
+        $$("#hd1Bins .bin").forEach(function (binEl) {
+          var slots = $(".slots", binEl); slots.innerHTML = "";
+          var any = false;
+          r.items.forEach(function (item, idx) {
+            if (hd1.place[idx] === binEl.dataset.bin) {
+              any = true;
+              var c = hd1Chip(idx);
+              var x = document.createElement("span");
+              x.className = "x"; x.setAttribute("aria-hidden", "true"); x.textContent = "×";
+              c.appendChild(x);
+              c.addEventListener("click", function () {
+                if (hd1.checked) return;
+                delete hd1.place[idx]; hd1.selected = null; hd1RenderPlacements();
+              });
+              slots.appendChild(c);
+            }
+          });
+          if (!any) slots.innerHTML = "<div class='empty-note'>Thả thẻ vào đây</div>";
+        });
+      }
+      $("#hd1Pool").addEventListener("click", function () { hd1.selected = null; $$("#hd1 .chip").forEach(function (el) { el.classList.remove("selected"); }); });
+      $("#hd1Check").addEventListener("click", function () {
+        var r = HD1_ROUNDS[hd1.round];
+        var fb = $("#hd1Feedback");
+        var placed = Object.keys(hd1.place).length;
+        if (placed < r.items.length) {
+          fb.className = "feedback show info";
+          fb.innerHTML = "<p><b>Còn " + (r.items.length - placed) + " thẻ chưa xếp.</b> Hãy xếp hết các thẻ vào ngăn rồi kiểm tra lại.</p>";
+          return;
+        }
+        hd1.checked = true;
+        var correct = 0, wrongHints = [];
+        $$("#hd1Bins .chip").forEach(function (c) {
+          var idx = parseInt(c.dataset.idx, 10);
+          var mark = document.createElement("span"); mark.className = "mark";
+          if (hd1.place[idx] === r.items[idx].b) { c.classList.add("correct"); mark.textContent = "✓"; correct++; }
+          else { c.classList.add("wrong"); mark.textContent = "✗"; wrongHints.push(r.items[idx].hint); }
+          c.insertBefore(mark, c.firstChild);
+          c.draggable = false;
+        });
+        $("#hd1Score").textContent = "Đúng " + correct + " / " + r.items.length + " thẻ";
+        if (correct === r.items.length) {
+          hd1.doneRounds[r.id] = true; progress[r.id] = true;
+          fb.className = "feedback show good";
+          fb.innerHTML = "<p><b>Chính xác cả vòng!</b> " + (hd1.round < 2 ? "Chuyển sang vòng tiếp theo để hoàn thành Hoạt động 1." : "Bạn đã hoàn thành Hoạt động 1.") + "</p>";
+          $("#hd1Check").disabled = true;
+          hd1RenderTabs();
+        } else {
+          fb.className = "feedback show bad";
+          fb.innerHTML = "<p><b>Đúng " + correct + " / " + r.items.length + " thẻ.</b> Đọc gợi ý rồi bấm “Xếp lại vòng này” để thử lại:</p><ul>" + wrongHints.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") + "</ul>";
+        }
+      });
+      $("#hd1Reset").addEventListener("click", hd1LoadRound);
+      hd1LoadRound();
+
+      /* ================= HĐ2 — ordering ADME ================= */
+      var HD2_STEPS = [
+        { t: "Hấp thu", d: "Chất độc xâm nhập qua đường tiêu hóa, hô hấp, da – niêm mạc hoặc tiêm chích" },
+        { t: "Phân bố", d: "Theo dòng máu đi khắp cơ thể; một phần gắn với protein huyết tương" },
+        { t: "Tích lũy & ái lực mô", d: "Tập trung ở mô dự trữ (mô mỡ) và mô đích có ái lực cao — ví dụ kim loại nặng gắn gốc thiol (–SH) ở tế bào sừng" },
+        { t: "Chuyển hóa pha 1", d: "Thủy phân, oxy hóa – khử, hydrat hóa epoxyd → tạo nhóm chức phân cực trên phân tử chất độc" },
+        { t: "Chuyển hóa pha 2", d: "Liên hợp với chất nội sinh (glucuronid, sulfat, glutathion, acid amin…) → sản phẩm phân cực hơn, dễ đào thải hơn" },
+        { t: "Bài xuất qua mật", d: "Sản phẩm liên hợp theo mật từ gan đổ xuống ruột" },
+        { t: "Chu kỳ ruột – gan", d: "Sản phẩm liên hợp bị thủy phân ở ruột, tái hấp thu về gan qua tĩnh mạch cửa → kéo dài tác dụng của chất độc" },
+        { t: "Thải trừ", d: "Chất độc và sản phẩm chuyển hóa rời cơ thể qua thận (nước tiểu), hô hấp, phân và các đường khác" }
+      ];
+      var hd2Order = shuffle(HD2_STEPS.map(function (_, i) { return i; }));
+      if (hd2Order.every(function (v, i) { return v === i; })) { var t0 = hd2Order[0]; hd2Order[0] = hd2Order[1]; hd2Order[1] = t0; }
+      var hd2Checked = false, hd2DragIdx = null;
+
+      function hd2Render() {
+        var list = $("#hd2List"); list.innerHTML = "";
+        hd2Order.forEach(function (stepIdx, pos) {
+          var s = HD2_STEPS[stepIdx];
+          var li = document.createElement("li");
+          li.className = "orow"; li.draggable = true; li.dataset.pos = pos;
+          li.innerHTML =
+            '<span class="grip" aria-hidden="true">⠿</span>' +
+            '<span class="opos">' + (pos + 1) + "</span>" +
+            '<div class="obody"><b>' + esc(s.t) + "</b><span>" + esc(s.d) + "</span></div>" +
+            '<div class="omoves">' +
+            '<button type="button" data-mv="-1" aria-label="Đưa thẻ ' + esc(s.t) + ' lên trên">↑</button>' +
+            '<button type="button" data-mv="1" aria-label="Đưa thẻ ' + esc(s.t) + ' xuống dưới">↓</button>' +
+            "</div>";
+          $$(".omoves button", li).forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var mv = parseInt(btn.dataset.mv, 10);
+              var np = pos + mv;
+              if (np < 0 || np >= hd2Order.length) return;
+              var tmp = hd2Order[pos]; hd2Order[pos] = hd2Order[np]; hd2Order[np] = tmp;
+              hd2Checked = false; hd2ClearMarks(); hd2Render();
+            });
+          });
+          li.addEventListener("dragstart", function () { hd2DragIdx = pos; li.classList.add("dragging"); });
+          li.addEventListener("dragend", function () { li.classList.remove("dragging"); });
+          li.addEventListener("dragover", function (e) { e.preventDefault(); });
+          li.addEventListener("drop", function (e) {
+            e.preventDefault();
+            if (hd2DragIdx === null || hd2DragIdx === pos) return;
+            var moved = hd2Order.splice(hd2DragIdx, 1)[0];
+            hd2Order.splice(pos, 0, moved);
+            hd2DragIdx = null; hd2Checked = false; hd2ClearMarks(); hd2Render();
+          });
+          list.appendChild(li);
+        });
+      }
+      function hd2ClearMarks() {
+        $$("#hd2List .orow").forEach(function (r) { r.classList.remove("rightpos", "wrongpos"); });
+        $("#hd2Score").textContent = "";
+        var fb = $("#hd2Feedback"); fb.className = "feedback"; fb.innerHTML = "";
+      }
+      $("#hd2Check").addEventListener("click", function () {
+        hd2Checked = true;
+        var right = 0;
+        $$("#hd2List .orow").forEach(function (row, pos) {
+          var ok = hd2Order[pos] === pos;
+          row.classList.toggle("rightpos", ok);
+          row.classList.toggle("wrongpos", !ok);
+          if (ok) right++;
+        });
+        $("#hd2Score").textContent = "Đúng vị trí " + right + " / 8 thẻ";
+        var fb = $("#hd2Feedback");
+        if (right === 8) {
+          progress.hd2 = true;
+          fb.className = "feedback show good";
+          fb.innerHTML = "<p><b>Đúng cả hành trình!</b> Chất độc hấp thu → phân bố → tích lũy theo ái lực mô → chuyển hóa 2 pha → xuống ruột theo mật → có thể quay vòng qua chu kỳ ruột – gan → thải trừ. Sơ đồ hoàn chỉnh ở ngay dưới đây.</p>";
+          hd2ShowDiagram();
+        } else {
+          fb.className = "feedback show bad";
+          fb.innerHTML = "<p><b>Mới đúng " + right + " / 8 vị trí.</b> Thẻ viền xanh đã đúng chỗ — giữ nguyên; thẻ viền đỏ cần đổi chỗ. Gợi ý: nghĩ theo câu hỏi “chất độc đang ở đâu?” — ngoài cơ thể → trong máu → trong mô → bị biến đổi ở gan → xuống ruột → ra ngoài.</p>";
+        }
+      });
+      $("#hd2Shuffle").addEventListener("click", function () {
+        hd2Order = shuffle(HD2_STEPS.map(function (_, i) { return i; }));
+        if (hd2Order.every(function (v, i) { return v === i; })) { var t0 = hd2Order[0]; hd2Order[0] = hd2Order[1]; hd2Order[1] = t0; }
+        hd2Checked = false; $("#hd2Diagram").classList.remove("show"); hd2Render(); hd2ClearMarks();
+      });
+      function hd2ShowDiagram() {
+        var flow = $("#hd2Flow"); flow.innerHTML = "";
+        HD2_STEPS.forEach(function (s, i) {
+          var n = document.createElement("span");
+          n.className = "dnode" + (s.t.indexOf("ruột") > -1 ? " loop" : "");
+          n.textContent = (i + 1) + ". " + s.t;
+          flow.appendChild(n);
+          if (i < HD2_STEPS.length - 1) { var a = document.createElement("span"); a.className = "darr"; a.textContent = "→"; flow.appendChild(a); }
+        });
+        $("#hd2Diagram").classList.add("show");
+      }
+      $("#hd2Download").addEventListener("click", function () {
+        var W = 1180, rowH = 64, H = 90 + HD2_STEPS.length * rowH + 70;
+        var parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '">'];
+        parts.push('<rect width="' + W + '" height="' + H + '" fill="#ffffff"/>');
+        parts.push('<text x="40" y="52" font-family="sans-serif" font-size="26" font-weight="bold" fill="#0d5c4d">Hành trình của một chất độc trong cơ thể (ADME)</text>');
+        parts.push('<text x="40" y="80" font-family="sans-serif" font-size="15" fill="#54645a">Bài 1 — Đại cương về độc chất · Độc chất DK1033 · Trường Đại học Y Dược Buôn Ma Thuột</text>');
+        HD2_STEPS.forEach(function (s, i) {
+          var y = 110 + i * rowH;
+          var fill = s.t.indexOf("ruột") > -1 ? "#b96a00" : "#0d5c4d";
+          parts.push('<circle cx="62" cy="' + (y + 20) + '" r="17" fill="' + fill + '"/><text x="62" y="' + (y + 26) + '" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">' + (i + 1) + "</text>");
+          if (i < HD2_STEPS.length - 1) parts.push('<line x1="62" y1="' + (y + 40) + '" x2="62" y2="' + (y + rowH) + '" stroke="#b9c8ba" stroke-width="2"/>');
+          parts.push('<text x="96" y="' + (y + 16) + '" font-family="sans-serif" font-size="18" font-weight="bold" fill="#16211c">' + esc(s.t) + "</text>");
+          parts.push('<text x="96" y="' + (y + 40) + '" font-family="sans-serif" font-size="14" fill="#54645a">' + esc(s.d) + "</text>");
+        });
+        parts.push('<text x="40" y="' + (H - 24) + '" font-family="sans-serif" font-size="13" fill="#84958a">Nguồn: Bài giảng Độc chất học, Chương 1 (mục 1.3) — Nguyễn Thị Thu Hạnh (2026).</text>');
+        parts.push("</svg>");
+        var blob = new Blob([parts.join("")], { type: "image/svg+xml" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "so-do-hanh-trinh-chat-doc.svg";
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+      });
+      hd2Render();
+
+      /* ================= HĐ3 — night-shift decisions ================= */
+      var HD3 = [
+        {
+          key: "hd3q1", tag: "Quyết định 1 · LO6 – LO7",
+          q: "Xác định nguyên nhân và cấp độ: ca này thuộc loại ngộ độc nào, và bạn theo dõi theo hướng nào?",
+          multi: false,
+          options: [
+            { t: "Ngộ độc do tình cờ (dùng nhầm) — theo dõi theo cấp tính, vì triệu chứng thường xuất hiện trong vòng 24 giờ", ok: true, why: "Đúng. Uống nhầm là ngộ độc do tình cờ; ngộ độc cấp tính thường xuất hiện dưới 24 giờ nên cần theo dõi sát trong giai đoạn này (mục 1.2.4)." },
+            { t: "Ngộ độc mạn tính — chất độc tích tụ dần sau nhiều lần phơi nhiễm", ok: false, why: "Chưa đúng: ngộ độc mạn tính diễn ra từ từ sau nhiều lần tiếp xúc, tích tụ dần và thường không có triệu chứng rõ rệt lúc đầu — không khớp với ca uống nhầm một lần này." },
+            { t: "Tự đầu độc có chủ ý — cần xử trí như một ca cố ý", ok: false, why: "Chưa đúng: tình huống nêu rõ người bệnh uống nhầm, không có dấu hiệu cố ý. Gán nhãn sai nguyên nhân sẽ làm lệch hướng xử trí và giao tiếp với gia đình." },
+            { t: "Ngộ độc bán cấp — triệu chứng sẽ xuất hiện sau 1–2 tuần", ok: false, why: "Chưa đúng: ngộ độc bán cấp xuất hiện sau nhiều ngày đến 1–2 tuần; ca uống nhầm hóa chất cần theo dõi ngay theo hướng cấp tính, không chờ đợi." }
+          ]
+        },
+        {
+          key: "hd3q2", tag: "Quyết định 2 · LO7",
+          q: "Biện pháp loại trừ chất độc: với hóa chất tẩy rửa có tính ăn mòn, bạn quyết định thế nào?",
+          multi: false,
+          options: [
+            { t: "Gây nôn ngay bằng móc họng để tống chất độc ra càng sớm càng tốt", ok: false, why: "Sai và nguy hiểm: chất ăn mòn đi qua thực quản – họng lần nữa sẽ gây bỏng thêm, kèm nguy cơ sặc vào phổi. Gây nôn chống chỉ định trong ngộ độc acid/kiềm mạnh, hóa chất gây bỏng." },
+            { t: "Rửa dạ dày ngay bằng dung dịch KMnO₄ 1% như quy trình thông thường", ok: false, why: "Sai: rửa dạ dày cũng chống chỉ định khi ngộ độc chất ăn mòn (nguy cơ thủng, bỏng thêm đường tiêu hóa). Khung giờ 3–8 giờ chỉ áp dụng khi không có chống chỉ định." },
+            { t: "Không gây nôn, không rửa dạ dày; bảo vệ đường thở, xử trí triệu chứng, bảo vệ cơ quan sống và chuyển cấp cứu ngay", ok: true, why: "Đúng nguyên tắc của bài giảng: điều trị triệu chứng và bảo vệ cơ quan sống trước; biện pháp loại trừ chỉ thực hiện khi không có chống chỉ định (mục 1.5)." },
+            { t: "Cho uống than hoạt ngay để hấp phụ toàn bộ hóa chất trong dạ dày", ok: false, why: "Chưa đúng: than hoạt không hiệu quả với chất ăn mòn, lại che khuất tổn thương khi cần nội soi đánh giá — không phải lựa chọn ưu tiên trong ca này." }
+          ]
+        },
+        {
+          key: "hd3q3", tag: "Quyết định 3 · LO8",
+          q: "Cảnh báo và phòng ngừa: chọn TẤT CẢ lời dặn đúng để gia đình tránh tái diễn (có 3 lời dặn đúng).",
+          multi: true,
+          options: [
+            { t: "Giữ hóa chất trong chai gốc, đậy kín, nhãn ghi rõ tên và cảnh báo nguy hiểm", ok: true, why: "Đúng: chai gốc có nhãn cảnh báo là lớp bảo vệ đầu tiên." },
+            { t: "Cất hóa chất trên cao hoặc trong tủ có khóa, xa tầm tay trẻ em, tách khỏi khu vực để thực phẩm", ok: true, why: "Đúng: tách hóa chất khỏi thực phẩm và tầm tay trẻ em là biện pháp phòng ngừa cốt lõi." },
+            { t: "Tuyệt đối không sang chiết hóa chất vào chai nước uống, chai nước ngọt đã dùng", ok: true, why: "Đúng: sang chiết vào chai đồ uống là nguyên nhân kinh điển của các ca uống nhầm — chính là ca bạn vừa xử trí." },
+            { t: "Sang chiết sang chai nhỏ cho gọn; không cần ghi nhãn vì cả nhà đều biết", ok: false, why: "Sai: chai không nhãn là bẫy cho chính người trong nhà và khách — đây là hành vi phải loại bỏ." },
+            { t: "Để hóa chất chung ngăn với thuốc uống để dễ nhớ vị trí khi cần lấy", ok: false, why: "Sai: để chung hóa chất với thuốc uống làm tăng nguy cơ lấy nhầm, đặc biệt trong đêm tối hoặc lúc vội." }
+          ]
+        }
+      ];
+      var hd3State = HD3.map(function () { return { picked: {}, locked: false, firstTryRight: null }; });
+
+      function hd3Render() {
+        var body = $("#hd3Body"); body.innerHTML = "";
+        HD3.forEach(function (q, qi) {
+          var st = hd3State[qi];
+          var wrap = document.createElement("div");
+          wrap.className = "decision";
+          var h = document.createElement("h3");
+          h.innerHTML = '<span class="dq">Q' + (qi + 1) + "</span>" + esc(q.tag);
+          wrap.appendChild(h);
+          var pq = document.createElement("p");
+          pq.className = "dq-q"; pq.textContent = q.q;
+          wrap.appendChild(pq);
+          var opts = document.createElement("div");
+          opts.className = "opts";
+          q.options.forEach(function (o, oi) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "opt" + (q.multi ? " multi" : "");
+            b.setAttribute("aria-pressed", st.picked[oi] ? "true" : "false");
+            if (st.picked[oi]) b.classList.add("picked");
+            if (st.locked) {
+              b.disabled = true;
+              var isRightPick = o.ok && st.picked[oi];
+              var isWrongPick = !o.ok && st.picked[oi];
+              var missed = o.ok && !st.picked[oi];
+              if (isRightPick || missed) b.classList.add("reveal-correct");
+              if (isWrongPick) b.classList.add("reveal-wrong");
+            }
+            b.innerHTML = '<span class="box">' + (st.picked[oi] ? "✓" : "") + "</span><span>" + esc(o.t) + "</span>";
+            b.addEventListener("click", function () {
+              if (st.locked) return;
+              if (q.multi) { st.picked[oi] = !st.picked[oi]; if (!st.picked[oi]) delete st.picked[oi]; }
+              else { st.picked = {}; st.picked[oi] = true; }
+              hd3Render();
+            });
+            opts.appendChild(b);
+          });
+          wrap.appendChild(opts);
+          var act = document.createElement("div");
+          act.className = "d-actions";
+          if (!st.locked) {
+            var confirm = document.createElement("button");
+            confirm.type = "button"; confirm.className = "btn btn-primary";
+            confirm.textContent = "Chốt quyết định " + (qi + 1);
+            confirm.addEventListener("click", function () { hd3Confirm(qi); });
+            act.appendChild(confirm);
+          } else {
+            var tag = document.createElement("span");
+            tag.className = "score-line";
+            tag.textContent = st.firstTryRight ? "Quyết định đúng ngay lần chốt đầu ✓" : "Đã chốt — xem lại căn cứ bên dưới";
+            act.appendChild(tag);
+          }
+          wrap.appendChild(act);
+          if (st.showFb) {
+            var fb = document.createElement("div");
+            fb.className = "feedback show " + (st.lastAllRight ? "good" : "bad");
+            fb.innerHTML = st.feedbackHtml;
+            wrap.appendChild(fb);
+          }
+          body.appendChild(wrap);
+        });
+      }
+      function hd3Confirm(qi) {
+        var q = HD3[qi], st = hd3State[qi];
+        var pickedIdx = Object.keys(st.picked).map(function (k) { return parseInt(k, 10); });
+        var gfb = $("#hd3Feedback");
+        if (pickedIdx.length === 0) {
+          gfb.className = "feedback show info";
+          gfb.innerHTML = "<p><b>Bạn chưa chọn phương án nào cho Quyết định " + (qi + 1) + ".</b> Hãy chọn rồi mới chốt.</p>";
+          gfb.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+        gfb.className = "feedback"; gfb.innerHTML = "";
+        var allRight = q.options.every(function (o, oi) { return o.ok === !!st.picked[oi]; });
+        if (st.firstTryRight === null) st.firstTryRight = allRight;
+        st.lastAllRight = allRight;
+        var lines = pickedIdx.map(function (oi) { return "<p>" + (q.options[oi].ok ? "✓ " : "✗ ") + esc(q.options[oi].why) + "</p>"; }).join("");
+        if (q.multi && !allRight) {
+          var missed = q.options.filter(function (o, oi) { return o.ok && !st.picked[oi]; }).length;
+          var extra = q.options.filter(function (o, oi) { return !o.ok && st.picked[oi]; }).length;
+          lines += "<p><b>Chưa đủ:</b> còn thiếu " + missed + " lời dặn đúng" + (extra ? " và thừa " + extra + " lựa chọn nguy hiểm" : "") + ". Đọc căn cứ, chọn lại rồi chốt lần nữa.</p>";
+        }
+        st.feedbackHtml = lines;
+        st.showFb = true;
+        st.locked = allRight;
+        progress[q.key] = allRight;
+        if (!allRight) {
+          st.feedbackHtml = lines + '<p><b>Hãy chọn lại rồi chốt lần nữa</b> — quyết định chỉ được tính hoàn thành khi đúng hoàn toàn.</p>';
+        }
+        hd3Render();
+        hd3MaybeFinish();
+      }
+      function hd3MaybeFinish() {
+        var fb = $("#hd3Feedback");
+        if (progress.hd3q1 && progress.hd3q2 && progress.hd3q3) {
+          var first = hd3State.filter(function (s) { return s.firstTryRight; }).length;
+          fb.className = "feedback show good";
+          fb.innerHTML = "<p><b>Hoàn thành Hoạt động 3.</b> Bạn ra đúng cả 3 quyết định" + (first === 3 ? " — và cả 3 đều đúng ngay lần chốt đầu tiên." : " (" + first + "/3 quyết định đúng ngay lần chốt đầu).") + " Nhớ nguyên tắc xuyên suốt: bảo vệ cơ quan sống trước, loại trừ chất độc sau — và chỉ khi không có chống chỉ định.</p>";
+        }
+      }
+      hd3Render();
+    </script>
+  </body>
+</html>
