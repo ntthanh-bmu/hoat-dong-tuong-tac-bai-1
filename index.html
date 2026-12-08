@@ -151,6 +151,15 @@
       .feedback p { margin: 0 0 .4rem; }
       .feedback p:last-child { margin-bottom: 0; }
       .feedback ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+      .hint-box { background: var(--amber-soft); border: 1px solid var(--amber); border-radius: 10px; padding: .7rem .9rem; margin-top: .7rem; }
+      .hint-box h4 { margin: 0 0 .35rem; font-size: .92rem; color: var(--amber-ink); }
+      .hint-box ul { margin: 0; padding-left: 1.2rem; }
+      .hint-box li { margin: .2rem 0; }
+      .retry-reminder { background: var(--teal-wash); border: 1px solid var(--teal); border-radius: 10px; padding: .7rem .9rem; margin-top: .7rem; font-weight: 700; }
+      .model-box { background: var(--teal-wash); border: 1px solid var(--teal-soft); border-radius: 10px; padding: .7rem .9rem; margin-top: .7rem; }
+      .model-box h4 { margin: 0 0 .35rem; font-size: .92rem; color: var(--teal-deep); }
+      .model-box ul, .model-box ol { margin: 0; padding-left: 1.2rem; }
+      .model-box li { margin: .2rem 0; }
       .score-line { font-size: .88rem; font-weight: 700; color: var(--muted); }
 
       /* Bang 1.1 table */
@@ -246,7 +255,7 @@
         </div>
 
         <div class="task" role="note" aria-label="Đề bài hoạt động 1">
-          <p><span class="task-label">Đề bài:</span>Kéo – thả từng chất độc vào đúng ngăn theo cách phân loại của nó. Hoạt động gồm 3 vòng; ở mỗi vòng, hãy kéo – thả tất cả các thẻ vào đúng ngăn phân loại (hoặc chạm để chọn thẻ rồi bấm vào ngăn cần đặt). Xếp xong, bấm “Kiểm tra vòng này” để xem kết quả; thẻ xếp sai sẽ có gợi ý để bạn xếp lại.</p>
+          <p><span class="task-label">Đề bài:</span>Hãy kéo thả từng chất độc vào đúng ngăn theo cách phân loại của nó. Hoạt động gồm 3 vòng; ở mỗi vòng, hãy kéo – thả tất cả các thẻ vào đúng ngăn phân loại (hoặc chạm để chọn thẻ rồi bấm vào ngăn cần đặt). Xếp xong, bấm “Kiểm tra vòng này” để xem kết quả; thẻ xếp sai sẽ có gợi ý để bạn xếp lại.</p>
           <p><b>Vòng A</b> — phân loại theo nguồn gốc. <b>Vòng B</b> — phân loại theo tác dụng đặc biệt. <b>Vòng C</b> — tra Bảng 1.1 ở cuối hoạt động để xếp nhóm độc tính theo LD<sub>50</sub> (chú ý đơn vị mg/kg và g/kg).</p>
         </div>
 
@@ -290,7 +299,7 @@
         </div>
 
         <div class="task" role="note" aria-label="Đề bài hoạt động 2">
-          <p><span class="task-label">Đề bài:</span>Dưới đây là 8 thẻ mô tả hành trình của một chất độc trong cơ thể, đang bị xáo trộn thứ tự. Hãy sắp xếp lại cho đúng trình tự, từ lúc chất độc xâm nhập vào cơ thể đến khi bị thải trừ: kéo – thả thẻ, hoặc dùng nút ↑ ↓ ở bên phải mỗi thẻ để đổi vị trí.</p>
+          <p><span class="task-label">Đề bài:</span>Hãy sắp xếp lại 8 thẻ mô tả hành trình của một chất độc trong cơ thể, đang bị xáo trộn thứ tự, cho đúng trình tự, từ lúc chất độc xâm nhập vào cơ thể đến khi bị thải trừ: kéo – thả thẻ, hoặc dùng nút ↑ ↓ ở bên phải mỗi thẻ để đổi vị trí.</p>
           <p>Sắp xếp xong, bấm “Kiểm tra thứ tự”. Khi đúng cả 8 vị trí, sơ đồ hoàn chỉnh sẽ hiện ra để bạn tải về ôn tập.</p>
         </div>
 
@@ -321,7 +330,7 @@
         </div>
 
         <div class="task" role="note" aria-label="Đề bài hoạt động 3">
-          <p><span class="task-label">Đề bài:</span>Đọc tình huống ca trực đêm dưới đây, rồi ra lần lượt 3 quyết định xử trí. Quyết định 1 và Quyết định 2: chọn một phương án đúng nhất. Quyết định 3: chọn tất cả các lời dặn đúng.</p>
+          <p><span class="task-label">Đề bài:</span>Hãy chọn phương án cho lần lượt 3 quyết định xử trí sau khi đọc tình huống ca trực đêm dưới đây. Quyết định 1 và Quyết định 2: chọn một phương án đúng nhất. Quyết định 3: chọn tất cả các lời dặn đúng.</p>
           <p>Chọn xong, bấm “Chốt quyết định” để xem căn cứ của từng phương án; quyết định chỉ được tính hoàn thành khi chọn đúng hoàn toàn.</p>
         </div>
 
@@ -358,6 +367,11 @@
 
       /* ---------- completion state per part (HD1 x3 rounds, HD2 x1, HD3 x3) ---------- */
       var progress = { hd1a: false, hd1b: false, hd1c: false, hd2: false, hd3q1: false, hd3q2: false, hd3q3: false };
+
+      /* ---------- attempt-1 hints + reminder (shared by HĐ1–HĐ3) ---------- */
+      var REMINDER_TT = "Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành hoạt động này, vì vậy hãy tập trung làm bài.";
+      function hintBoxHtml(hints) { return '<div class="hint-box"><h4>Gợi ý ôn tập</h4><ul>' + hints.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") + "</ul></div>"; }
+      function reminderHtml() { return '<div class="retry-reminder">' + esc(REMINDER_TT) + "</div>"; }
 
       /* ================= HĐ1 — drag & drop classification ================= */
       var HD1_ROUNDS = [
@@ -408,7 +422,24 @@
           ]
         }
       ];
-      var hd1 = { round: 0, place: {}, selected: null, checked: false, doneRounds: {} };
+      var HD1_HINTS = {
+        hd1a: {
+          tn: "Ôn lại phân loại chất độc theo nguồn gốc: chất độc có sẵn trong tự nhiên gồm độc tố từ động vật, thực vật, nấm và khoáng vật.",
+          th: "Ôn lại phân loại chất độc theo nguồn gốc: chất độc do con người tổng hợp gồm thuốc, hóa chất công nghiệp và thuốc bảo vệ thực vật."
+        },
+        hd1b: {
+          ut: "Ôn lại tác dụng gây ung thư của chất độc: tế bào tăng sinh không kiểm soát, hình thành khối u ác tính.",
+          db: "Ôn lại tác dụng gây đột biến gen của chất độc: làm thay đổi vật chất di truyền của tế bào.",
+          qt: "Ôn lại tác dụng gây quái thai của chất độc: gây dị tật trong quá trình phát triển phôi thai."
+        },
+        hd1c: {
+          g1: "Ôn lại Bảng 1.1 — phân loại độc tính theo LD50: các khoảng liều tính bằng mg/kg của nhóm I, II và III.",
+          g2: "Ôn lại Bảng 1.1 — phân loại độc tính theo LD50: các khoảng liều tính bằng mg/kg của nhóm I, II và III.",
+          g3: "Ôn lại Bảng 1.1 — phân loại độc tính theo LD50: các khoảng liều tính bằng mg/kg của nhóm I, II và III.",
+          g5: "Ôn lại Bảng 1.1 — phân loại độc tính theo LD50: từ nhóm IV, LD50 tính bằng g/kg."
+        }
+      };
+      var hd1 = { round: 0, place: {}, selected: null, checked: false, doneRounds: {}, failedRounds: {}, lastCorrect: {}, lastFbHtml: {}, attempts: {} };
 
       function hd1RenderTabs() {
         var tabs = $("#hd1Tabs"); tabs.innerHTML = "";
@@ -445,9 +476,19 @@
           });
           bins.appendChild(d);
         });
-        $("#hd1Feedback").className = "feedback"; $("#hd1Feedback").innerHTML = "";
-        $("#hd1Score").textContent = "";
-        $("#hd1Check").disabled = false;
+        var fbEl = $("#hd1Feedback");
+        var isDone = !!hd1.doneRounds[r.id];
+        if (hd1.failedRounds[r.id]) {
+          // Round already failed at attempt 2: stay locked and keep showing the model answers.
+          $("#hd1Score").textContent = "Đúng " + hd1.lastCorrect[r.id] + " / " + r.items.length + " thẻ";
+          fbEl.className = "feedback show bad";
+          fbEl.innerHTML = hd1.lastFbHtml[r.id];
+        } else {
+          fbEl.className = "feedback"; fbEl.innerHTML = "";
+          $("#hd1Score").textContent = "";
+        }
+        $("#hd1Check").disabled = isDone;
+        $("#hd1Reset").disabled = isDone || (hd1.attempts[r.id] || 0) >= 2;
       }
       function hd1Chip(idx) {
         var r = HD1_ROUNDS[hd1.round];
@@ -502,13 +543,16 @@
           fb.innerHTML = "<p><b>Còn " + (r.items.length - placed) + " thẻ chưa xếp.</b> Hãy xếp hết các thẻ vào ngăn rồi kiểm tra lại.</p>";
           return;
         }
+        var att = hd1.attempts[r.id] || 0;
+        att = Math.min(att + 1, 2);
+        hd1.attempts[r.id] = att;
         hd1.checked = true;
-        var correct = 0, wrongHints = [];
+        var correct = 0;
         $$("#hd1Bins .chip").forEach(function (c) {
           var idx = parseInt(c.dataset.idx, 10);
           var mark = document.createElement("span"); mark.className = "mark";
           if (hd1.place[idx] === r.items[idx].b) { c.classList.add("correct"); mark.textContent = "✓"; correct++; }
-          else { c.classList.add("wrong"); mark.textContent = "✗"; wrongHints.push(r.items[idx].hint); }
+          else { c.classList.add("wrong"); mark.textContent = "✗"; }
           c.insertBefore(mark, c.firstChild);
           c.draggable = false;
         });
@@ -519,9 +563,26 @@
           fb.innerHTML = "<p><b>Chính xác cả vòng!</b> " + (hd1.round < 2 ? "Chuyển sang vòng tiếp theo để hoàn thành Hoạt động 1." : "Bạn đã hoàn thành Hoạt động 1.") + "</p>";
           $("#hd1Check").disabled = true;
           hd1RenderTabs();
-        } else {
+        } else if (att === 1) {
+          var topics = [];
+          r.items.forEach(function (item, idx) {
+            if (hd1.place[idx] !== item.b) { var h = HD1_HINTS[r.id][item.b]; if (topics.indexOf(h) === -1) topics.push(h); }
+          });
           fb.className = "feedback show bad";
-          fb.innerHTML = "<p><b>Đúng " + correct + " / " + r.items.length + " thẻ.</b> Đọc gợi ý rồi bấm “Xếp lại vòng này” để thử lại:</p><ul>" + wrongHints.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") + "</ul>";
+          fb.innerHTML = "<p><b>Đúng " + correct + " / " + r.items.length + " thẻ.</b></p>" + hintBoxHtml(topics) + reminderHtml();
+        } else {
+          var binLabel = {};
+          r.bins.forEach(function (b) { binLabel[b.id] = b.label; });
+          var model = r.items.map(function (item) { return "<li>" + esc(item.t) + " → <b>" + esc(binLabel[item.b]) + "</b></li>"; }).join("");
+          fb.className = "feedback show bad";
+          fb.innerHTML = "<p><b>Đúng " + correct + " / " + r.items.length + " thẻ.</b> Đáp án đúng của vòng này:</p>" + '<div class="model-box"><h4>Đáp án mẫu</h4><ul>' + model + "</ul></div>";
+          $("#hd1Check").disabled = true;
+          $("#hd1Reset").disabled = true;
+          hd1.doneRounds[r.id] = true; progress[r.id] = true;
+          hd1.failedRounds[r.id] = true;
+          hd1.lastCorrect[r.id] = correct;
+          hd1.lastFbHtml[r.id] = fb.innerHTML;
+          hd1RenderTabs();
         }
       });
       $("#hd1Reset").addEventListener("click", hd1LoadRound);
@@ -541,6 +602,17 @@
       var hd2Order = shuffle(HD2_STEPS.map(function (_, i) { return i; }));
       if (hd2Order.every(function (v, i) { return v === i; })) { var t0 = hd2Order[0]; hd2Order[0] = hd2Order[1]; hd2Order[1] = t0; }
       var hd2Checked = false, hd2DragIdx = null;
+      var hd2Attempts = 0;
+      var HD2_HINTS = [
+        "Ôn lại giai đoạn hấp thu: chất độc xâm nhập vào cơ thể qua đường tiêu hóa, hô hấp, da – niêm mạc hoặc tiêm chích.",
+        "Ôn lại giai đoạn phân bố: chất độc theo dòng máu đi khắp cơ thể và gắn với protein huyết tương.",
+        "Ôn lại sự tích lũy và ái lực mô: chất độc tập trung ở mô dự trữ và mô đích có ái lực cao.",
+        "Ôn lại chuyển hóa pha 1: thủy phân, oxy hóa – khử và hydrat hóa epoxyd tạo nhóm chức phân cực.",
+        "Ôn lại chuyển hóa pha 2: liên hợp với chất nội sinh để tạo sản phẩm phân cực hơn, dễ đào thải hơn.",
+        "Ôn lại đường bài xuất qua mật: sản phẩm liên hợp theo mật từ gan đổ xuống ruột.",
+        "Ôn lại chu kỳ ruột – gan: sản phẩm liên hợp bị thủy phân ở ruột rồi tái hấp thu về gan qua tĩnh mạch cửa.",
+        "Ôn lại giai đoạn thải trừ: chất độc và sản phẩm chuyển hóa rời cơ thể qua thận, hô hấp, phân và các đường khác."
+      ];
 
       function hd2Render() {
         var list = $("#hd2List"); list.innerHTML = "";
@@ -585,6 +657,7 @@
       }
       $("#hd2Check").addEventListener("click", function () {
         hd2Checked = true;
+        hd2Attempts = Math.min(hd2Attempts + 1, 2);
         var right = 0;
         $$("#hd2List .orow").forEach(function (row, pos) {
           var ok = hd2Order[pos] === pos;
@@ -599,9 +672,19 @@
           fb.className = "feedback show good";
           fb.innerHTML = "<p><b>Đúng cả hành trình!</b> Chất độc hấp thu → phân bố → tích lũy theo ái lực mô → chuyển hóa 2 pha → xuống ruột theo mật → có thể quay vòng qua chu kỳ ruột – gan → thải trừ. Sơ đồ hoàn chỉnh ở ngay dưới đây.</p>";
           hd2ShowDiagram();
-        } else {
+        } else if (hd2Attempts === 1) {
+          var topics = [];
+          hd2Order.forEach(function (stepIdx, pos) { if (stepIdx !== pos) { var h = HD2_HINTS[stepIdx]; if (topics.indexOf(h) === -1) topics.push(h); } });
           fb.className = "feedback show bad";
-          fb.innerHTML = "<p><b>Mới đúng " + right + " / 8 vị trí.</b> Thẻ viền xanh đã đúng chỗ — giữ nguyên; thẻ viền đỏ cần đổi chỗ. Gợi ý: nghĩ theo câu hỏi “chất độc đang ở đâu?” — ngoài cơ thể → trong máu → trong mô → bị biến đổi ở gan → xuống ruột → ra ngoài.</p>";
+          fb.innerHTML = "<p><b>Mới đúng " + right + " / 8 vị trí.</b> Thẻ viền xanh đã đúng chỗ — giữ nguyên; thẻ viền đỏ cần đổi chỗ.</p>" + hintBoxHtml(topics) + reminderHtml();
+        } else {
+          var model = HD2_STEPS.map(function (s, i) { return "<li>" + (i + 1) + ". <b>" + esc(s.t) + "</b> — " + esc(s.d) + "</li>"; }).join("");
+          fb.className = "feedback show bad";
+          fb.innerHTML = "<p><b>Mới đúng " + right + " / 8 vị trí.</b> Thứ tự đúng của hành trình:</p>" + '<div class="model-box"><h4>Đáp án mẫu</h4><ol>' + model + "</ol></div>";
+          hd2ShowDiagram();
+          $("#hd2Check").disabled = true;
+          $("#hd2Shuffle").disabled = true;
+          progress.hd2 = true;
         }
       });
       $("#hd2Shuffle").addEventListener("click", function () {
@@ -651,7 +734,7 @@
           q: "Xác định nguyên nhân và cấp độ: ca này thuộc loại ngộ độc nào, và bạn theo dõi theo hướng nào?",
           multi: false,
           options: [
-            { t: "Ngộ độc do tình cờ (dùng nhầm) — theo dõi theo cấp tính, vì triệu chứng thường xuất hiện trong vòng 24 giờ", ok: true, why: "Đúng. Uống nhầm là ngộ độc do tình cờ; ngộ độc cấp tính thường xuất hiện dưới 24 giờ nên cần theo dõi sát trong giai đoạn này (mục 1.2.4)." },
+            { t: "Ngộ độc do tình cờ (dùng nhầm) — theo dõi theo cấp tính, vì triệu chứng thường xuất hiện trong vòng 24 giờ", ok: true, why: "Đúng. Uống nhầm là ngộ độc do tình cờ; ngộ độc cấp tính thường xuất hiện dưới 24 giờ nên cần theo dõi sát trong giai đoạn này." },
             { t: "Ngộ độc mạn tính — chất độc tích tụ dần sau nhiều lần phơi nhiễm", ok: false, why: "Chưa đúng: ngộ độc mạn tính diễn ra từ từ sau nhiều lần tiếp xúc, tích tụ dần và thường không có triệu chứng rõ rệt lúc đầu — không khớp với ca uống nhầm một lần này." },
             { t: "Tự đầu độc có chủ ý — cần xử trí như một ca cố ý", ok: false, why: "Chưa đúng: tình huống nêu rõ người bệnh uống nhầm, không có dấu hiệu cố ý. Gán nhãn sai nguyên nhân sẽ làm lệch hướng xử trí và giao tiếp với gia đình." },
             { t: "Ngộ độc bán cấp — triệu chứng sẽ xuất hiện sau 1–2 tuần", ok: false, why: "Chưa đúng: ngộ độc bán cấp xuất hiện sau nhiều ngày đến 1–2 tuần; ca uống nhầm hóa chất cần theo dõi ngay theo hướng cấp tính, không chờ đợi." }
@@ -664,7 +747,7 @@
           options: [
             { t: "Gây nôn ngay bằng móc họng để tống chất độc ra càng sớm càng tốt", ok: false, why: "Sai và nguy hiểm: chất ăn mòn đi qua thực quản – họng lần nữa sẽ gây bỏng thêm, kèm nguy cơ sặc vào phổi. Gây nôn chống chỉ định trong ngộ độc acid/kiềm mạnh, hóa chất gây bỏng." },
             { t: "Rửa dạ dày ngay bằng dung dịch KMnO₄ 1% như quy trình thông thường", ok: false, why: "Sai: rửa dạ dày cũng chống chỉ định khi ngộ độc chất ăn mòn (nguy cơ thủng, bỏng thêm đường tiêu hóa). Khung giờ 3–8 giờ chỉ áp dụng khi không có chống chỉ định." },
-            { t: "Không gây nôn, không rửa dạ dày; bảo vệ đường thở, xử trí triệu chứng, bảo vệ cơ quan sống và chuyển cấp cứu ngay", ok: true, why: "Đúng nguyên tắc của bài giảng: điều trị triệu chứng và bảo vệ cơ quan sống trước; biện pháp loại trừ chỉ thực hiện khi không có chống chỉ định (mục 1.5)." },
+            { t: "Không gây nôn, không rửa dạ dày; bảo vệ đường thở, xử trí triệu chứng, bảo vệ cơ quan sống và chuyển cấp cứu ngay", ok: true, why: "Đúng nguyên tắc của bài giảng: điều trị triệu chứng và bảo vệ cơ quan sống trước; biện pháp loại trừ chỉ thực hiện khi không có chống chỉ định." },
             { t: "Cho uống than hoạt ngay để hấp phụ toàn bộ hóa chất trong dạ dày", ok: false, why: "Chưa đúng: than hoạt không hiệu quả với chất ăn mòn, lại che khuất tổn thương khi cần nội soi đánh giá — không phải lựa chọn ưu tiên trong ca này." }
           ]
         },
@@ -681,7 +764,12 @@
           ]
         }
       ];
-      var hd3State = HD3.map(function () { return { picked: {}, locked: false, firstTryRight: null }; });
+      var HD3_HINTS = [
+        "Ôn lại cách phân loại ngộ độc theo nguyên nhân và theo thời gian xuất hiện triệu chứng: ngộ độc do tình cờ, ngộ độc cấp tính, bán cấp và mạn tính.",
+        "Ôn lại nguyên tắc xử trí ngộ độc: điều trị triệu chứng và bảo vệ cơ quan sống trước; biện pháp loại trừ chất độc chỉ thực hiện khi không có chống chỉ định.",
+        "Ôn lại biện pháp phòng ngừa ngộ độc: bảo quản hóa chất đúng cách để tránh uống nhầm."
+      ];
+      var hd3State = HD3.map(function () { return { picked: {}, locked: false, firstTryRight: null, attempts: 0, finalRight: false }; });
 
       function hd3Render() {
         var body = $("#hd3Body"); body.innerHTML = "";
@@ -759,28 +847,36 @@
         var allRight = q.options.every(function (o, oi) { return o.ok === !!st.picked[oi]; });
         if (st.firstTryRight === null) st.firstTryRight = allRight;
         st.lastAllRight = allRight;
-        var lines = pickedIdx.map(function (oi) { return "<p>" + (q.options[oi].ok ? "✓ " : "✗ ") + esc(q.options[oi].why) + "</p>"; }).join("");
-        if (q.multi && !allRight) {
-          var missed = q.options.filter(function (o, oi) { return o.ok && !st.picked[oi]; }).length;
-          var extra = q.options.filter(function (o, oi) { return !o.ok && st.picked[oi]; }).length;
-          lines += "<p><b>Chưa đủ:</b> còn thiếu " + missed + " lời dặn đúng" + (extra ? " và thừa " + extra + " lựa chọn nguy hiểm" : "") + ". Đọc căn cứ, chọn lại rồi chốt lần nữa.</p>";
-        }
-        st.feedbackHtml = lines;
-        st.showFb = true;
-        st.locked = allRight;
-        progress[q.key] = allRight;
-        if (!allRight) {
-          st.feedbackHtml = lines + '<p><b>Hãy chọn lại rồi chốt lần nữa</b> — quyết định chỉ được tính hoàn thành khi đúng hoàn toàn.</p>';
+        var att = Math.min((st.attempts || 0) + 1, 2);
+        st.attempts = att;
+        if (allRight) {
+          st.feedbackHtml = pickedIdx.map(function (oi) { return "<p>" + (q.options[oi].ok ? "✓ " : "✗ ") + esc(q.options[oi].why) + "</p>"; }).join("");
+          st.showFb = true;
+          st.locked = true;
+          st.finalRight = true;
+          progress[q.key] = true;
+        } else if (att === 1) {
+          var marks = pickedIdx.map(function (oi) { return "<p>" + (q.options[oi].ok ? "✓ " : "✗ ") + esc(q.options[oi].t) + "</p>"; }).join("");
+          st.feedbackHtml = marks + hintBoxHtml([HD3_HINTS[qi]]) + reminderHtml() + '<p><b>Hãy chọn lại rồi chốt lần nữa</b> — quyết định chỉ được tính hoàn thành khi chọn đúng hoàn toàn.</p>';
+          st.showFb = true;
+          st.locked = false;
+        } else {
+          st.feedbackHtml = q.options.map(function (o) { return "<p>" + (o.ok ? "✓ " : "✗ ") + esc(o.why) + "</p>"; }).join("");
+          st.showFb = true;
+          st.locked = true;
+          st.finalRight = false;
+          progress[q.key] = true;
         }
         hd3Render();
         hd3MaybeFinish();
       }
       function hd3MaybeFinish() {
         var fb = $("#hd3Feedback");
-        if (progress.hd3q1 && progress.hd3q2 && progress.hd3q3) {
+        if (hd3State.every(function (s) { return s.locked; })) {
+          var correctCount = hd3State.filter(function (s) { return s.finalRight; }).length;
           var first = hd3State.filter(function (s) { return s.firstTryRight; }).length;
           fb.className = "feedback show good";
-          fb.innerHTML = "<p><b>Hoàn thành Hoạt động 3.</b> Bạn ra đúng cả 3 quyết định" + (first === 3 ? " — và cả 3 đều đúng ngay lần chốt đầu tiên." : " (" + first + "/3 quyết định đúng ngay lần chốt đầu).") + " Nhớ nguyên tắc xuyên suốt: bảo vệ cơ quan sống trước, loại trừ chất độc sau — và chỉ khi không có chống chỉ định.</p>";
+          fb.innerHTML = "<p><b>Hoàn thành Hoạt động 3.</b> Bạn ra đúng " + correctCount + "/3 quyết định" + (correctCount === 3 ? (first === 3 ? " — và cả 3 đều đúng ngay lần chốt đầu tiên." : " (" + first + "/3 quyết định đúng ngay lần chốt đầu).") : " — xem lại căn cứ của các quyết định chưa đúng bên trên.") + " Nhớ nguyên tắc xuyên suốt: bảo vệ cơ quan sống trước, loại trừ chất độc sau — và chỉ khi không có chống chỉ định.</p>";
         }
       }
       hd3Render();
